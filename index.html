@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, #ffe6f0, #fff);
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        color: #ff3366;
+        margin-top: 30px;
+    }
+
+    p {
+        font-size: 18px;
+        padding: 0 20px;
+    }
+
+    .buttons {
+        margin-top: 30px;
+        position: relative;
+        height: 150px;
+    }
+
+    button {
+        padding: 15px 25px;
+        font-size: 18px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+    }
+
+    #yes {
+        background-color: #ff3366;
+        color: white;
+    }
+
+    #no {
+        background-color: #cccccc;
+        position: absolute;
+    }
+
+    .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 40px 10px;
+    }
+
+    .gallery img {
+        width: 100%;
+        max-width: 250px;
+        border-radius: 15px;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: fixed;
+        bottom: -20px;
+        color: #ff3366;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Hi Jana 💖</h1>
+<p>You make my world brighter every single day.</p>
+<p>You complete me.</p>
+<p>So I have to ask you a very important question...</p>
+
+<h1>Will you be my Valentine? 💌</h1>
+
+<div class="buttons">
+    <button id="yes" onclick="sayYes()">YES</button>
+    <button id="no" onmouseover="moveNo()">No</button>
+</div>
+
+<h1>Who knew these kids were soulmates...</h1>
+<div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+</div>
+
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    function sayYes() {
+        alert("YAY!!! 💕 I love you so much!");
+    }
+
+    function moveNo() {
+        const noBtn = document.getElementById("no");
+        const x = Math.random() * 250;
+        const y = Math.random() * 120;
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    // Floating hearts generator
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 300);
+</script>
+
+</body>
+</html>
